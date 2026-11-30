@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="dropErea" style="width: 200px; height: 200px; background-color:antiquewhite;">拖拽视频文件到此</div>
+  <video src="" id="video" width="300"></video>
+  <canvas id="c1" width="300"></canvas>
+  <img src="" alt="" id="i1">
+  <script>
+    const fileErea = document.getElementById('dropErea');
+    const vdom = document.querySelector('#video')
+    const cdom = document.querySelector('#c1')
+    const ccontext = cdom.getContext('2d');
+    const idom = document.querySelector('#i1')
+    vdom.addEventListener('loadeddata', function(event, data) {
+      setTimeout(() => {
+        const rect = vdom.getBoundingClientRect().height
+        cdom.height = rect
+        ccontext.drawImage(vdom, 0, 0, 300, parseInt(rect))
+        const imageUrl = cdom.toDataURL()
+        idom.src = imageUrl
+      }, 100)
+    })
+    function drophandler(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      let file = undefined
+      if (e.dataTransfer.files.length > 0) {
+        file = e.dataTransfer.files[0]
+        const videoUrl = URL.createObjectURL(file)
+        vdom.src = videoUrl
+      }
+    }
+    function dragenterhandler(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    function dragoverhandler(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    fileErea.addEventListener('drop', drophandler, false)
+    fileErea.addEventListener('dragenter', dragenterhandler, false)
+    fileErea.addEventListener('dragover', dragoverhandler, false)
+  </script>
+</body>
+</html>

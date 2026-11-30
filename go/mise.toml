@@ -1,0 +1,6 @@
+[tools]
+go = '1.27.1'
+"go:golang.org/x/tools/gopls" = "latest"
+
+[env]
+nvim_slint = false
